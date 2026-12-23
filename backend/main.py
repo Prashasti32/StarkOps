@@ -16,7 +16,7 @@ import ai_agent
 import db
 from guardrails import fingerprint, parse_create, violation
 
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+load_dotenv(Path(__file__).resolve().parent / ".env")
 SIM_MS = float(os.getenv("SIM_SCAN_MS", "1300"))
 BUDGET, COOLDOWN = 3, 30
 
