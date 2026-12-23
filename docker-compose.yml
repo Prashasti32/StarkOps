@@ -1,0 +1,12 @@
+services:
+  api:
+    build: { context: ., target: api }
+    ports: ["8000:8000"]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      SIM_SCAN_MS: ${SIM_SCAN_MS:-1300}
+  web:
+    build: { context: ., target: web }
+    ports: ["5173:5173"]
+    depends_on: [api]
